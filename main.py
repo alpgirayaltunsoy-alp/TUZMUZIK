@@ -1720,7 +1720,7 @@ async def main():
 
                                 else:
 
-                                    penalty = min(1, score)
+                                    penalty = min(3, score)
 
                                     score -= penalty
 
