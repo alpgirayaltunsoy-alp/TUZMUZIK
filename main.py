@@ -1446,7 +1446,7 @@ def draw_question_screen():
     else:
 
         draw_text(
-            "Her doğru cevap 2 puan!",
+            "Doğru cevap +2 puan, yanlış cevap -1 puan!",
             550, 610,
             small,
             MUTED,
@@ -1720,13 +1720,17 @@ async def main():
 
                                 else:
 
+                                    penalty = min(1, score)
+
+                                    score -= penalty
+
                                     correct = current_question[1][
                                         current_question[2]
                                     ]
 
                                     message = (
-                                        "YANLIS! Dogru cevap: "
-                                        + correct
+                                        f"YANLIS! -{penalty} PUAN! "
+                                        f"Dogru cevap: {correct}"
                                     )
 
                     elif pygame.Rect(
